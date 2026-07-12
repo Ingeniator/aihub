@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -53,10 +54,22 @@ def _load_vault_secrets(path: str | Path) -> dict[str, str]:
     return secrets
 
 
-def _resolve_vault_refs(text: str, secrets: dict[str, str]) -> str:
-    for key, value in secrets.items():
-        text = text.replace(f"vault:{key}", value)
-    return text
+def _resolve_vault_refs(value: Any, secrets: dict[str, str]) -> Any:
+    if isinstance(value, str):
+        if value.startswith("vault:"):
+            key = value[6:]
+            if key not in secrets:
+                raise ValueError(
+                    f"Unresolvable vault reference: vault:{key!r}. "
+                    f"Key not found in vault sidecar. Available keys: {sorted(secrets)}"
+                )
+            return secrets[key]
+        return value
+    if isinstance(value, dict):
+        return {k: _resolve_vault_refs(v, secrets) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_resolve_vault_refs(v, secrets) for v in value]
+    return value
 
 
 @dataclass(frozen=True)
@@ -131,9 +144,9 @@ class Settings:
 
 def load_config(path: str | Path) -> Settings:
     text = Path(path).read_text()
-    text = _resolve_vault_refs(text, _load_vault_secrets(VAULT_SECRETS_PATH))
     text = os.path.expandvars(text)
     raw = yaml.safe_load(text)
+    raw = _resolve_vault_refs(raw, _load_vault_secrets(VAULT_SECRETS_PATH))
     pg = raw["postgres"]
     return Settings(
         postgres=PostgresConfig(
