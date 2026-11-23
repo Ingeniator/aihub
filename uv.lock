@@ -9,6 +9,7 @@ source = { editable = "." }
 dependencies = [
     { name = "asyncpg" },
     { name = "fastapi" },
+    { name = "logwarden", extra = ["structlog"] },
     { name = "prometheus-client" },
     { name = "prometheus-fastapi-instrumentator" },
     { name = "pyyaml" },
@@ -29,6 +30,7 @@ dev = [
 requires-dist = [
     { name = "asyncpg", specifier = ">=0.30.0" },
     { name = "fastapi", specifier = ">=0.115.0" },
+    { name = "logwarden", extras = ["structlog"], specifier = ">=0.10.2" },
     { name = "prometheus-client", specifier = ">=0.21.0" },
     { name = "prometheus-fastapi-instrumentator", specifier = ">=7.0.0" },
     { name = "pyyaml", specifier = ">=6.0" },
@@ -274,6 +276,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/72/34/14ca021ce8e5dfedc35312d08ba8bf51fdd999c576889fc2c24cb97f4f10/iniconfig-2.3.0.tar.gz", hash = "sha256:c76315c77db068650d49c5b56314774a7804df16fee4402c1f19d6d15d8c4730", size = 20503, upload-time = "2025-10-18T21:55:43.219Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/cb/b1/3846dd7f199d53cb17f49cba7e651e9ce294d8497c8c150530ed11865bb8/iniconfig-2.3.0-py3-none-any.whl", hash = "sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12", size = 7484, upload-time = "2025-10-18T21:55:41.639Z" },
+]
+
+[[package]]
+name = "logwarden"
+version = "0.10.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/73/dc/7506f07673c2f8c8ecb896eaaf6fb3f271c952e78d01d5b8e6775e5dff3b/logwarden-0.10.2.tar.gz", hash = "sha256:a4ac7bf60a43d22e0d89cd2f9018e41857e38adccf1e920c6330547fb1368471", size = 465705, upload-time = "2026-11-23T06:30:22.72Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b5/3d/dccafebd0a762dc3b839302be7416d9aad27508ec435ef31e34609495eec/logwarden-0.10.2-py3-none-any.whl", hash = "sha256:d867d426fc267a306d77bff6f3607e9b54d640482eb83a1f0f97539b540f55ad", size = 106121, upload-time = "2026-11-23T06:30:21.219Z" },
+]
+
+[package.optional-dependencies]
+structlog = [
+    { name = "structlog" },
 ]
 
 [[package]]

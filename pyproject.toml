@@ -16,6 +16,7 @@ dependencies = [
     "prometheus-client>=0.21.0",
     "structlog>=25.0.0",
     "pyyaml>=6.0",
+    "logwarden[structlog]>=0.10.2",
 ]
 
 [build-system]
@@ -32,6 +33,10 @@ dev = [
     "httpx>=0.28.0",
     "aiosqlite>=0.20.0",
 ]
+
+[tool.logwarden]
+profile = "standard"
+fields = "logwarden-fields.yaml"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

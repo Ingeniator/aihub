@@ -33,7 +33,7 @@ setup_logging(debug=settings.server.debug, silence_probes=settings.server.silenc
 async def lifespan(app: FastAPI):
     init_db(settings)
     await create_tables()
-    structlog.get_logger().info("worker_ready", pid=os.getpid())
+    structlog.get_logger().info("worker_ready", **{"process.pid": os.getpid()})
     yield
 
 
