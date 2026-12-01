@@ -10,6 +10,10 @@ from sqlalchemy.pool import StaticPool
 
 import aihub.database as db_module
 from aihub.database import Base, get_db
+from aihub.logging_config import setup_logging
+
+# Same logging setup as entrypoint.py, so test logs match production (and logwarden can capture them).
+setup_logging()
 
 TEST_DB_URL = "sqlite+aiosqlite:///:memory:"
 
